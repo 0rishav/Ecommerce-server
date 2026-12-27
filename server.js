@@ -32,6 +32,7 @@ console.log("new feature branch created and raising a PR")
 
 console.log("new feature branch created and raising a PR")
 
+console.log("Multi Branch Pipeline testing")
 
 app.get("/",(req,res)=>{
     res.send({
