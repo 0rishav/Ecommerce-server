@@ -2,10 +2,15 @@
 pipeline {
     agent any
 
+    options {
+        skipDefaultCheckout(true)
+    }
+
     stages {
         stage('Checkout') {
             steps {
-                echo 'Checking out Ecommerce Application'
+                echo 'Checking out Ecommerce Application from GitHub'
+                checkout scm
             }
         }
 
