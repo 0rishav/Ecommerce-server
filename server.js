@@ -28,6 +28,7 @@ app.use("/api/v1/auth",authRoute)
 app.use("/api/v1/category",categoryRoute)
 app.use("/api/v1/product",productRoute)
 
+console.log("github webhook tested")
 
 app.get("/",(req,res)=>{
     res.send({
