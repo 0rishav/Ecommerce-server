@@ -42,6 +42,8 @@ export const registerController = async (req, res) => {
   }
 };
 
+console.log("One more testing is pending!!")
+
 // LOGIN CONTROLLER:--
 export const loginController = async (req, res) => {
   try {
