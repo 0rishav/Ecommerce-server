@@ -30,6 +30,9 @@ app.use("/api/v1/product",productRoute)
 
 console.log("new feature branch created and raising a PR")
 
+console.log("new feature branch created and raising a PR")
+
+
 app.get("/",(req,res)=>{
     res.send({
         msg:"welcome to e-commerce app"
