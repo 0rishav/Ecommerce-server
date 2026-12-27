@@ -32,6 +32,8 @@ export const createCategoryController = async (req,res) => {
     }
 };
 
+console.log("one more testing is required!!")
+
 // update category
 export const updateCategoryController = async (req,res) => {
     try {
