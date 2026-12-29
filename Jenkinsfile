@@ -1,51 +1,42 @@
 
-pipeline {
-    agent any
+node {
+    try {
 
-    options {
-        skipDefaultCheckout(true)
-    }
-
-    stages {
         stage('Checkout') {
-            steps {
-                echo 'Checking out Ecommerce Application from GitHub'
-                checkout scm
-            }
+            echo 'Checking out Ecommerce Application from GitHub'
+
+            checkout scm
         }
 
         stage('Install Dependencies') {
-            steps {
-                echo 'Installing dependencies...'
-                sh 'npm install'
-            }
+            echo 'Installing dependencies...'
+
+            sh 'npm install'
         }
 
         stage('Build') {
-            steps {
-                echo 'Validating application syntax...'
-                sh 'node --check server.js'
-            }
+            echo 'Validating application syntax...'
+
+            sh 'node --check server.js'
         }
 
         stage('Test') {
-            steps {
-                echo 'Running application tests...'
-            }
-        }
-    }
-
-    post {
-        success {
-            echo 'Pipeline completed successfully!'
+            echo 'Running application tests...'
         }
 
-        failure {
-            echo 'Pipeline failed!'
-        }
+        echo 'Pipeline completed successfully!'
 
-        always {
-            echo 'Pipeline execution finished.'
-        }
+    } catch (Exception err) {
+
+        currentBuild.result = 'FAILURE'
+
+        echo 'Pipeline failed!'
+
+        throw err
+
+    } finally {
+
+        echo 'Pipeline execution finished.'
+
     }
 }
