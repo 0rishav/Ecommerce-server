@@ -2,7 +2,7 @@
 node {
     stage('Variable Declaration'){
         def appName = 'Ecommerce MultiBranch Pipeline'
-        def appVersion = 1.0.0
+        def appVersion = '1.0.0'
         def appPort = 8000
         def isProduction = true
 
