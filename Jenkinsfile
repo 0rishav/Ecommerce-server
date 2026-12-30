@@ -1,42 +1,43 @@
 
 node {
-    try {
+    stage('Variable Declaration'){
+        def appName = 'Ecommerce MultiBranch Pipeline'
+        def appVersion = 1.0.0
+        def appPort = 8000
+        def isProduction = true
 
-        stage('Checkout') {
-            echo 'Checking out Ecommerce Application from GitHub'
+        echo '--- Variable Values ---'
 
-            checkout scm
-        }
+        echo "Application Name: ${appName}"
+        echo "Application Version: ${appVersion}"
+        echo "Application PORT: ${appPort}"
+        echo "Application Environment: ${isProduction}"
 
-        stage('Install Dependencies') {
-            echo 'Installing dependencies...'
+        echo '--- Runtime Data Types ---'
 
-            sh 'npm install'
-        }
+        echo "Application Name Type : ${appName.getClass().getSimpleName()}"
+        echo "Application Version Type : ${appVersion.getClass().getSimpleName()}"
+        echo "Application PORT Type : ${appPort.getClass().getSimpleName()}"
+        echo "Application Environment Type : ${isProduction.getClass().getSimpleName()}"
 
-        stage('Build') {
-            echo 'Validating application syntax...'
+    }
 
-            sh 'node --check server.js'
-        }
+    stage('Variable reassignment'){
 
-        stage('Test') {
-            echo 'Running application tests...'
-        }
+        def appVersion = '1.0.0'
 
-        echo 'Pipeline completed successfully!'
+        echo "Before Assignment: ${appVersion}"
+        echo "Before Type: ${appVersion.getClass().getSimpleName()}"
 
-    } catch (Exception err) {
+        appVersion = 1
 
-        currentBuild.result = 'FAILURE'
+        echo "After Assignment: ${appVersion}"
+        echo "After Type: ${appVersion.getClass().getSimpleName()}"
 
-        echo 'Pipeline failed!'
+        appVersion = true
 
-        throw err
-
-    } finally {
-
-        echo 'Pipeline execution finished.'
+        echo "Final Value: ${appVersion}"
+        echo "Final Type: ${appVersion.getClass().getSimpleName()}"
 
     }
 }
