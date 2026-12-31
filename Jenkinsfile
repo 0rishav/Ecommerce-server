@@ -71,11 +71,11 @@ node {
     }
 
     stage('Map Operation'){
-    
+
         def appName = [
             name: "Ecommerce",
-            appPort : 8000
-            environment : "production"
+            appPort : 8000,
+            environment : "production",
             deployStrategy: "Canary"
         ]
 
