@@ -124,7 +124,7 @@ node {
             echo "The Environments are : ${env}"
 
             if(env == "staging"){
-                break;
+                continue;
             }
         }
     }
