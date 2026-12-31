@@ -120,6 +120,10 @@ node {
 
         def envConfig = ["dev","staging","prod","release","hotfix"]
 
+        for(int i = 0; i < envConfig.size(); i++){
+            echo "Tradition Loop Results : ${envConfig[i]}"
+        }
+
         for(env in envConfig){
             echo "The Environments are : ${env}"
 
