@@ -117,10 +117,11 @@ node {
     }
 
     stage('Loop Iteration'){
+
         def envConfig = ["dev","staging","prod","release","hotfix"]
 
         for(env in envConfig){
-            echo "The Environments are : ${envConfig[env]}"
+            echo "The Environments are : ${env}"
         }
     }
 }
