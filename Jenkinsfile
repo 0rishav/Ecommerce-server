@@ -130,6 +130,7 @@ node {
             if(env == "staging"){
                 continue;
             }
+            echo "The Environments are : ${env}"
         }
     }
 }
