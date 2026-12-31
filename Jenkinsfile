@@ -97,9 +97,9 @@ node {
 
         echo "App deployStrategy : ${appName['deployStrategy']}"
 
-        echo "App name key exist : ${appName.containsKey['name']}"
+        echo "App name key exist : ${appName.containsKey('name')}"
 
-        echo "App name Value exist : ${appName.containsValue['name']}"
+        echo "App name Value exist : ${appName.containsValue('name')}"
 
         appName.isProduction = true
         appName['version'] = "1.0.0"
@@ -112,7 +112,7 @@ node {
 
         echo "All Values : ${appName.values()}"
 
-        echo "Map Size : ${appName.values()}"
+        echo "Map Size : ${appName.size()}"
 
     }
 }
