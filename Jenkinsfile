@@ -99,7 +99,7 @@ node {
 
         echo "App name key exist : ${appName.containsKey('name')}"
 
-        echo "App name Value exist : ${appName.containsValue('name')}"
+        echo "App name Value exist : ${appName.containsValue('Ecommerce')}"
 
         appName.isProduction = true
         appName['version'] = "1.0.0"
@@ -114,5 +114,13 @@ node {
 
         echo "Map Size : ${appName.size()}"
 
+    }
+
+    stage('Loop Iteration'){
+        def envConfig = ["dev","staging","prod","release","hotfix"]
+
+        for(env in envConfig){
+            echo "The Environments are : ${envConfig[env]}"
+        }
     }
 }
