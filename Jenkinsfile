@@ -42,6 +42,7 @@ node {
     }
 
     stage('List Operation'){
+
         def environments = ["dev", "staging", "prod"]
 
         echo "All Environments: ${environments}"
@@ -66,6 +67,52 @@ node {
         echo "Pre-prod Exists: ${environments.contains('pre-prod')}"
 
         echo "Size of Lists : ${environments.size()}"
+
+    }
+
+    stage('Map Operation'){
+    
+        def appName = [
+            name: "Ecommerce",
+            appPort : 8000
+            environment : "production"
+            deployStrategy: "Canary"
+        ]
+
+        echo "App Details : ${appName}"
+
+        echo "App Name : ${appName.name}"
+
+        echo "App appPort : ${appName.appPort}"
+
+        echo "App environment : ${appName.environment}"
+
+        echo "App deployStrategy : ${appName.deployStrategy}"
+
+        echo "App Name : ${appName[name]}"
+
+        echo "App appPort : ${appName[appPort]}"
+
+        echo "App environment : ${appName[environment]}"
+
+        echo "App deployStrategy : ${appName[deployStrategy]}"
+
+        echo "App name key exist : ${appName.containsKey[name]}"
+
+        echo "App name Value exist : ${appName.containsValue[name]}"
+
+        appName.isProduction = true
+        appName.version = "1.0.0"
+
+        echo "After updating Map : ${appName}"
+
+        appName.remove("deployStrategy")
+
+        echo "All keys : ${appName.keySet()}"
+
+        echo "All Values : ${appName.values()}"
+
+        echo "Map Size : ${appName.values()}"
 
     }
 }
