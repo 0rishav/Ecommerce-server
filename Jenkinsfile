@@ -40,4 +40,32 @@ node {
         echo "Final Type: ${appVersion.getClass().getSimpleName()}"
 
     }
+
+    stage('List Operation'){
+        def environments = ["dev", "staging", "prod"]
+
+        echo "All Environments: ${environments}"
+        echo "Index 0 : ${environments[0]}"
+        echo "Index 1 : ${environments[1]}"
+        echo "Index 2 : ${environments[2]}"
+        echo "Index -1: ${environments[-1]}"
+        echo "Index -2: ${environments[-2]}"
+
+        environments.add("hotfix")
+
+        echo "After add elements : ${environments}"
+
+        environments.remove("staging")
+
+        echo "After removing elements : ${environments}"
+
+        environments[2] = "pre-prod"
+
+        echo "After Updating elements : ${environments}"
+
+        echo "Pre-prod Exists: ${environments.contains('pre-prod')}"
+
+        echo "Size of Lists : ${environments.size()}"
+
+    }
 }
